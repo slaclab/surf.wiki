@@ -45,8 +45,8 @@ end generate HW_GEN;
 
 #### Warning
 
-> `RogueStreamSimWrap uses normal AxiStream flow control with AxiStreamSlave.
-> PGP blocks use PAUSE based flow control with AxiStreamCtrl for RX streams
+> `RogueStreamSimWrap` uses normal `AxiStream` flow control with `AxiStreamSlave`.
+> PGP blocks use PAUSE based flow control with `AxiStreamCtrl` for RX streams
 
 This means you'll probably have to do something like this:
 
