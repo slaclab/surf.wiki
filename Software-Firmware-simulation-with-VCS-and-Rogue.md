@@ -1,6 +1,6 @@
 Here are instructions for setting up and running a software-firmware co-simulation with VCS and Rogue.
 
-_**Note: These instructions assume surf @ v1.8.5 (or later)**_
+_**Note: These instructions assume surf @ v1.8.6 (or later)**_
 
 ## Instantiate `RogueStreamSimWrap` in Firmware
 
