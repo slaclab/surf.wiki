@@ -135,25 +135,6 @@ To compile and run the simulation:
 ********************************************************
 ```
 
-You might get the following error:
-
->Error-[VH-DANGLEVL-NA] VL top in pure VHDL flow
->  A pure VHDL design is currently being simulated. In this pure VHDL design 
->  flow, dangling verilog top(s) 'xil_defaultlib.glbl' have been specified and 
->  this is not supported by VCS.
->  Either remove the dangling verilog top(s) from vcs command line, or modify 
->  the pure VHDL design to mixed HDL.
-
-To fix it, open up `sim_vcs_mx.sh` and make this change:
-```diff
-# RUN_STEP: <elaborate>
-elaborate()
-{
--  vcs $vcs_elab_opts xil_defaultlib.DesyTrackerTb xil_defaultlib.glbl -o simv
-+  vcs $vcs_elab_opts xil_defaultlib.DesyTrackerTb -o simv
-}
-```
-
 Now source the environment file and run vcs:
 
 ```tcsh
