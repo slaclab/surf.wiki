@@ -1,10 +1,12 @@
 Here are instructions for setting up and running a software-firmware co-simulation with VCS and Rogue.
 
+_**Note: These instructions assume surf @ v1.8.5 (or later)**_
+
 ## Instantiate `RogueStreamSimWrap` in Firmware
 
 The firmware will need an instance of `RogueStreamSimWrap` per Virtual Channel / TDEST.
 
-For cases where a PGP2b interface is being emulated, you can use `RoguePgpSim` instead.
+For cases where a PGP2b interface is being emulated, you can use `RoguePgp2bSim` instead.
 This will instantiate 4 `RogueStreamSimWrap` instances, one per VC. It will also
 instantiate a 5th instance specifically for OpCodes.
 
@@ -78,7 +80,7 @@ U_SRPv3 : entity work.SrpV3AxiLite
       mAxilWriteSlave  => mAxilWriteSlave);
 ```
 
-Note thate `SLAVE_READY_EN_G` gets set to `True` when compiling for simulation.
+Note that `SLAVE_READY_EN_G` must be set to `True` when compiling for simulation.
 
 ## Instantiate `StreamSim` in Software
 
@@ -100,13 +102,6 @@ Example:
 
 Note that `StreamSim` `dest=` and `uid=` parameters correspond to the `DEST_ID_G` and `USER_ID_G` generics respectively.
 
-## Symlink the SURF simlink folder into the firmware target folder
-
-```bash
-> cd firmawre/targets/Project1
-> ln -s ../../submodules/surf/axi/simlink/ simlink
-```
-
 ## Build and run your firmware with VCS
 
 First, you'll need to setup the Vivado and VCS environment if you haven't already:
@@ -118,12 +113,6 @@ First, you'll need to setup the Vivado and VCS environment if you haven't alread
 > source /path/to/rogue/setup_rogue.csh
 ```
 
-**VCS version N-2017.12-1 does not work!**
-
-Also, your makefile needs to set:
-
-```export REMOVE_UNUSED_CODE = 1```
-
 Then make your firmware with VCS
 
 ```tcsh
@@ -131,8 +120,8 @@ Then make your firmware with VCS
 > make vcs
 ```
 
-What `make vcs` does is build VCS project makefiles based on your Vivado project heirarchy.
-When `make vcs` is done it will give you instructions on how to procede:
+What `make vcs` does is build VCS project **makefiles **based on your Vivado project hierarchy.
+When `make vcs` is done it will give you instructions on how to proceed:
 
 
 ```
