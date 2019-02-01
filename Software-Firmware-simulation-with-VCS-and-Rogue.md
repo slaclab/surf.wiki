@@ -113,10 +113,16 @@ First, you'll need to setup the Vivado and VCS environment if you haven't alread
 > source /path/to/rogue/setup_rogue.csh
 ```
 
+Your firmware target will need to specify the top level testbench module in your design. This is done in the `targets/TargetName/vivado/sources.tcl` file:
+
+```tcl
+set_property top "TopLevelTestbenchModuleName" [get_filesets sim_1]
+```
+
 Then make your firmware with VCS
 
 ```tcsh
-> cd firmware/targets/Project1
+> cd firmware/targets/TargetName
 > make vcs
 ```
 
