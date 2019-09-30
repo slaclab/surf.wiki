@@ -1,16 +1,16 @@
 Here are instructions for setting up and running a software-firmware co-simulation with VCS and Rogue.
 
-_**Note: These instructions assume surf @ v1.8.6 (or later)**_
+_**Note: These instructions assume surf @ v1.10.0 (or later) and rogue @ v4.0.0 (or later)**_
 
-## Instantiate `RogueStreamSimWrap` in Firmware
+## Instantiate `RogueTcpStreamWrap` in Firmware
 
-The firmware will need an instance of `RogueStreamSimWrap` per Virtual Channel / TDEST.
+The firmware will need an instance of `RogueTcpStreamWrap` per Virtual Channel / TDEST.
 
-For cases where a PGP2b interface is being emulated, you can use `RoguePgp2bSim` instead.
-This will instantiate 4 `RogueStreamSimWrap` instances, one per VC. It will also
+For cases where a PGP2b (or PGP3) interface is being emulated, you can use `RoguePgp2bSim` (or `RoguePgp3Sim`) instead.
+This will instantiate 4 `RogueTcpStreamWrap` instances, one per VC. It will also
 instantiate a 5th instance specifically for OpCodes.
 
-The `DEST_ID_G` and `USER_ID_G` generics constitute the channel addressing.
+The `PORT_NUM_G` generic constitute the TCP port forwarding.
 You will use these same numbers when instantiating the streams on the software side.
 
 Example:
@@ -19,25 +19,20 @@ Example:
 
 SIM_GEN : if (SIMULATION_G) generate
    DESTS : for i in 1 downto 0 generate
-    U_RogueStreamSimWrap_1 : entity work.RogueStreamSimWrap
+      U_RogueTcpStreamWrap_1 : entity work.RogueTcpStreamWrap
          generic map (
-            TPD_G               => TPD_G,
-            DEST_ID_G           => i,
-            USER_ID_G           => 1,
-            COMMON_MASTER_CLK_G => true,
-            COMMON_SLAVE_CLK_G  => true,
-            AXIS_CONFIG_G       => AXIS_CONFIG_C)
+            TPD_G         => TPD_G,
+            PORT_NUM_G    => (9000 + i*2), -- 2 TCP ports per RogueTcpStreamWrap connection
+            SSI_EN_G      => true,
+            CHAN_COUNT_G  => 1,
+            AXIS_CONFIG_G => AXIS_CONFIG_C)
          port map (
-            clk         => pgpClk,            -- [in]
-            rst         => pgpRst,            -- [in]
-            sAxisClk    => pgpClk,            -- [in]
-            sAxisRst    => pgpRst,            -- [in]
-            sAxisMaster => txMasters(i),      -- [in]
-            sAxisSlave  => txSlaves(i),       -- [out]
-            mAxisClk    => pgpClk,            -- [in]
-            mAxisRst    => pgpRst,            -- [in]
-            mAxisMaster => rxMasters(i),      -- [out]
-            mAxisSlave  => rxSlaves(i));      -- [in]
+            axisClk     => pgpClk,              -- [in]
+            axisRst     => pgpRst,              -- [in]
+            sAxisMaster => pgpTxMasters(i),     -- [in]
+            sAxisSlave  => pgpTxSlaves(i),      -- [out]
+            mAxisMaster => pgpRxMasters(i),     -- [out]
+            mAxisSlave  => pgpRxSlaves(i));     -- [in]   
    end generate DESTS;
 end generate SIM_GEN;
 HW_GEN : if (not SIMULATION_G) generate
@@ -47,7 +42,7 @@ end generate HW_GEN;
 
 #### Warning
 
-> `RogueStreamSimWrap` uses normal `AxiStream` flow control with `AxiStreamSlave`.
+> `RogueTcpStreamWrap` uses normal `AxiStream` flow control with `AxiStreamSlave`.
 > PGP blocks use PAUSE based flow control with `AxiStreamCtrl` for RX streams
 
 This means you'll probably have to do something like this:
@@ -73,7 +68,7 @@ U_SRPv3 : entity work.SrpV3AxiLite
       mAxisSlave       => txSlaves(0),
       -- AXI Lite Bus (axilClk domain)
       axilClk          => axilClk,
-      axilRst          => axilClk,
+      axilRst          => axilRst,
       mAxilReadMaster  => mAxilReadMaster,
       mAxilReadSlave   => mAxilReadSlave,
       mAxilWriteMaster => mAxilWriteMaster,
@@ -91,8 +86,8 @@ Example:
 
 ```python
  if mode == "SIM":
-     dest0 = pyrogue.interfaces.simulation.StreamSim(host='localhost', dest=0, uid=1, ssi=True)
-     dest1 = pyrogue.interfaces.simulation.StreamSim(host='localhost', dest=1, uid=1, ssi=True)
+     dest0 = rogue.interfaces.stream.TcpClient('localhost',9000)
+     dest1 = rogue.interfaces.stream.TcpClient('localhost',9002)
  
  elif mode == "HW":
      udp = pyrogue.protocols.UdpRssiPack( host='192.168.1.10', port=8192, packVer=2 )                
@@ -100,17 +95,17 @@ Example:
      dest1 = udp.application(dest=1)
 ```
 
-Note that `StreamSim` `dest=` and `uid=` parameters correspond to the `DEST_ID_G` and `USER_ID_G` generics respectively.
+Note that each `RogueTcpStream` connection takes 2 TCP ports: PORT_NUM_G & PORT_NUM_G + 1
 
 ## Build and run your firmware with VCS
 
 First, you'll need to setup the Vivado and VCS environment if you haven't already:
 
 ```tcsh
-> source /afs/slac/g/reseng/xilinx/vivado_2018.1/Vivado/2018.1/settings64.csh
-> source /afs/slac/g/reseng/synopsys/vcs-mx/M-2017.03-1/settings.csh
-> source /path/to/rogue/setup_slac.csh
-> source /path/to/rogue/setup_rogue.csh
+> source /afs/slac/g/reseng/xilinx/vivado_2018.3/Vivado/2018.3/settings64.sh
+> source /afs/slac/g/reseng/synopsys/vcs-mx/M-2017.03-1/settings.sh
+> source /path/to/rogue/setup_slac.sh
+> source /path/to/rogue/setup_rogue.sh
 ```
 
 Your firmware target will need to specify the top level testbench module in your design. This is done in the `targets/TargetName/vivado/sources.tcl` file:
@@ -134,17 +129,17 @@ When `make vcs` is done it will give you instructions on how to proceed:
 ********************************************************
 The VCS simulation script has been generated.
 To compile and run the simulation:
-	$ cd /u/re/bareese/projects/kpix/firmware/build/DesyTracker/DesyTracker_project.sim/sim_1/behav/
+	$ cd /path/to/build/target/$TargetName_project.sim/sim_1/behav/
 	$ ./sim_vcs_mx.sh
-	$ source setup_env.csh
-	$ ./simv
+	$ source setup_env.sh
+	$ ./simv -gui&
 ********************************************************
 ```
 
 Now source the environment file and run vcs:
 
 ```tcsh
-> source setup_env.csh
+> source setup_env.sh
 > ./simv -gui&
 ```
 
@@ -152,5 +147,11 @@ This will launch the GUI. You can drag whatever you want to see into the wavefor
 
 ## Run the software
 
-In a separate terminal, launch your Rogue GUI or script that uses `pyrogue.interfaces.simulation.StreamSim`.
+In a separate terminal, launch your Rogue GUI or script that uses `rogue.interfaces.stream.TcpClient`.
 It should act on the running VCS sim.
+
+# Contact
+
+Ben Reese
+
+bareese@slac.stanford.edu
