@@ -61,6 +61,14 @@ The script is not SURF specific. It will work to refactor code from any library.
 # Refactor code using AmcCarrierCore
 > python3 vhdlib.py --libname amc_carrier_core --libpath firmware/submodules/AmcCarrierCore --refactor firmware/targets
 ```
+### Library naming conventions
+
+The VHDL naming convention for libraries is `lower_case_with_underscores`. Various libraries are therefore named as follows:
+AmcCarrierCore -> amc_carrier_core
+lcls-timing-core -> lcls_timing_core
+axi-pcie-core -> axi_pcie_core
+
+Basicaly, the library name should be the github repository name with underscore separators instead of (-) dashes or CamelCase.
 
 ### Project Code
 Our firmware projects also tend to dump all local project code into `work` as well. You can now easily fix that using the script:
