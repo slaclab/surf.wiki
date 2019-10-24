@@ -5,7 +5,7 @@ The VHDL language allows modules to be grouped into "library" namespaces. This i
 
 For a long time, we have been punting on proper VHDL library use and instead dropping everything in the default `work` namespace. This is becoming a problem as some of our projects use code from CERN that also has modules with names like: `Synchronizer`, etc.
 
-An upcoming release of SURF will finally fix this by placing all SURF modules and packages in a `surf` VHDL library. This is implemented in the VHDL code itself as well as the Ruckus TCL scripts that build Vivado projects.
+An upcoming release of SURF will finally fix this by placing all SURF modules and packages in a `surf` VHDL library. This is implemented in the VHDL code itself as well as the Ruckus TCL scripts that build Vivado projects. Since almost every other firmware repository uses SURF, this changes will create a ripple effect requiring those repositories to use proper VHDL libraries as well. (E.g. AmcCarrierCore, axi-pcie-core, etc).
 
 ## Refactoring
 
