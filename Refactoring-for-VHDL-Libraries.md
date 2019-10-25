@@ -41,13 +41,14 @@ U_Synchronizer : entity surf.Synchronizer
 ### The Refactoring Script
 
 We have developed a script that can refactor any code base in a matter of seconds.
+The script can be found at surf/python/tools/vhdlib.py
 
 ```bash
 # General usage
-> python3 vhdlib.py --libname <name> --libpath <path/to/library/code> --refactor <path/to/your/code | [another/path/to/your/code]>
+> python3 path/to/vhdlib.py --libname <name> --libpath <path/to/library/code> --refactor <path/to/your/code | [another/path/to/your/code]>
 
 # surf example usage
-> python3 vhdlib.py --libname surf -libpath firmware/submodules/surf --refactor firmware/targets firmware/common
+> python3 path/to/vhdlib.py --libname surf -libpath firmware/submodules/surf --refactor firmware/targets firmware/common
 ```
 ### What the Script Does
 The script first finds every .vhd and .vhdl file recursively in `--libpath`. It then parses those VHDL files and makes lists of all of the `package` and `entity` names that it finds. These lists make up the library namespace.
@@ -82,3 +83,6 @@ You will also have to edit your `ruckus.tcl` to tell Vivado to put your code int
 ```tcl
 loadSource -lib project_name -dir "$::DIR_PATH/hdl"
 ```
+
+## Trying It Out
+The [surf-lib](https://github.com/slaclab/surf/tree/surf-lib) branch of SURF has all of the changes that put things into a VHDL library. This is also where you will find the refactoring script. You are encouraged to check out this branch in your own projects' submodules to test it all out before this branch gets put into a release.
