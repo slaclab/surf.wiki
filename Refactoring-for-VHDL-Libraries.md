@@ -90,4 +90,10 @@ loadSource -lib project_name -dir "$::DIR_PATH/hdl"
 ```
 
 ## Trying It Out
-The [surf-lib](https://github.com/slaclab/surf/tree/surf-lib) branch of SURF has all of the changes that put things into a VHDL library. This is also where you will find the refactoring script. You are encouraged to check out this branch in your own projects' submodules to test it all out before this branch gets put into a release.
+The [vhdl-lib](https://github.com/slaclab/surf/tree/vhdl-lib) branch of SURF has all of the changes that put things into a VHDL library. This is also where you will find the refactoring script. You are encouraged to check out this branch in your own projects' submodules to test it all out before this branch gets put into a release.
+
+Other libraries also have vhdl-lib branches where the transition to libraries has been applied. You will need to checkout the `vhdl-lib` branch of each library that your project uses.
+
+ - [amc-carrier-core:vhdl-lib](https://github.com/slaclab/amc-carrier-core/tree/vhdl-lib)
+ - [lcls-timing-core:vhdl-lib](https://github.com/slaclab/lcls-timing-core/tree/vhdl-lib)
+ - [axi-pcie-core:vhdl-lib](https://github.com/slaclab/axi-pcie-core/tree/vhdl-lib)
