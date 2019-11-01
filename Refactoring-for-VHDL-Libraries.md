@@ -45,10 +45,14 @@ The script can be found at surf/python/tools/vhdlib.py
 
 ```bash
 # General usage
-> python3 firmware/submodules/surf/python/tools/vhdlib.py --libname <name> --libpath <path/to/library/code> --refactor <path/to/your/code | [another/path/to/your/code]>
+> python3 firmware/submodules/surf/python/tools/vhdlib.py \
+--libname <name> --libpath <path/to/library/code> \
+--refactor <path/to/your/code | [another/path/to/your/code]>
 
 # surf example usage
-> python3 firmware/submodules/surf/python/tools/vhdlib.py --libname surf -libpath firmware/submodules/surf --refactor firmware/targets firmware/common
+> python3 firmware/submodules/surf/python/tools/vhdlib.py \
+--libname surf -libpath firmware/submodules/surf \
+--refactor firmware/targets firmware/common
 ```
 ### What the Script Does
 The script first finds every .vhd and .vhdl file recursively in `--libpath`. It then parses those VHDL files and makes lists of all of the `package` and `entity` names that it finds. These lists make up the library namespace.
