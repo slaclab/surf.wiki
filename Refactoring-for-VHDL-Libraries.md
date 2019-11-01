@@ -79,7 +79,8 @@ Basicaly, the library name should be the github repository name with underscore 
 Our firmware projects also tend to dump all local project code into `work` as well. You can now easily fix that using the script:
 ```bash
 # Put local project code into its own library
-> python3 vhdlib.py --libname project_name --libpath firmware/common firmware/targets --refactor firmware/common firmware/targets
+> python3 vhdlib.py --libname project_name --libpath firmware/common firmware/targets \
+--refactor firmware/common firmware/targets
 ```
 Note that the `--libpath` and `--refactor` arguments are the same. The script finds all entities and packages in the `--libpath` and then refactors those same packages and entities to use `project_name` instead of `work`.
 
