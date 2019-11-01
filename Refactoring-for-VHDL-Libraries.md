@@ -56,7 +56,7 @@ The script first finds every .vhd and .vhdl file recursively in `--libpath`. It 
 The script then parses every .vhd and .vhdl file recursively in `--refactor`. (You can also specify multiple `--refactor` paths). It looks for packages and entities from the namespace that have been declared in the `work` namespace and replaces `work` with the correct library name. It also adds a `library surf;` declaration when necessary.
 
 ### Other libraries
-The script is not SURF specific. It will work to refactor code from any library. Every VHDL library maintained by TID AIR ES will transition to using libraries at the same time, so you will have to run the script once for each library in order to fully refactor any project using those libraries.
+The script is not SURF specific. It will work to refactor code from any library. Every VHDL library maintained by TID AIR ES will transition to using libraries at the same time, so you will have to run the script once for each library that your project uses in order to fully refactor it.
 
 ```bash
 # Refactor code using AmcCarrierCore
