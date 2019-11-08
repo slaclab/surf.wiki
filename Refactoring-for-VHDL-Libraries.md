@@ -97,3 +97,13 @@ Other libraries also have vhdl-lib branches where the transition to libraries ha
  - [amc-carrier-core:vhdl-lib](https://github.com/slaclab/amc-carrier-core/tree/vhdl-lib)
  - [lcls-timing-core:vhdl-lib](https://github.com/slaclab/lcls-timing-core/tree/vhdl-lib)
  - [axi-pcie-core:vhdl-lib](https://github.com/slaclab/axi-pcie-core/tree/vhdl-lib)
+
+## Pull Requests
+The following are the related pull requests for each slaclab VHDL library
+ - https://github.com/slaclab/surf/pull/541
+ - https://github.com/slaclab/lcls-timing-core/pull/82
+ - https://github.com/slaclab/amc-carrier-core/pull/236
+ - https://github.com/slaclab/rce-gen3-fw-lib/pull/22
+ - https://github.com/slaclab/axi-pcie-core/pull/43
+ - https://github.com/slaclab/clink-gateway-fw-lib/pull/2
+ - https://github.com/slaclab/lcls2-pgp-fw-lib/pull/4
