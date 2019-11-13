@@ -101,7 +101,7 @@ Note that each `RogueTcpStream` connection takes 2 TCP ports: PORT_NUM_G & PORT_
 
 First, you'll need to setup the Vivado and VCS environment if you haven't already:
 
-```tcsh
+```sh
 > source /afs/slac/g/reseng/xilinx/vivado_2018.3/Vivado/2018.3/settings64.sh
 > source /afs/slac/g/reseng/synopsys/vcs-mx/M-2017.03-1/settings.sh
 > source /afs/slac/g/reseng/zeromq/4.2.0/settings.sh
@@ -117,7 +117,7 @@ set_property top "TopLevelTestbenchModuleName" [get_filesets sim_1]
 
 Then make your firmware with VCS
 
-```tcsh
+```sh
 > cd firmware/targets/TargetName
 > make vcs
 ```
@@ -139,7 +139,7 @@ To compile and run the simulation:
 
 Now source the environment file and run vcs:
 
-```tcsh
+```sh
 > source setup_env.sh
 > ./simv -gui&
 ```
