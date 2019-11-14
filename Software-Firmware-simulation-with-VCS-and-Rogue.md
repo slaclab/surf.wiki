@@ -105,8 +105,6 @@ First, you'll need to setup the Vivado and VCS environment if you haven't alread
 > source /afs/slac/g/reseng/xilinx/vivado_2018.3/Vivado/2018.3/settings64.sh
 > source /afs/slac/g/reseng/synopsys/vcs-mx/M-2017.03-1/settings.sh
 > source /afs/slac/g/reseng/zeromq/4.2.0/settings.sh
-> source /path/to/rogue/setup_slac.sh
-> source /path/to/rogue/setup_rogue.sh
 ```
 
 Your firmware target will need to specify the top level testbench module in your design. This is done in the `targets/TargetName/vivado/sources.tcl` file:
